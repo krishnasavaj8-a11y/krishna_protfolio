@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add Car Model</title>
+<body style="background:#08090B;color:#F5F2EA;font-family:sans-serif;padding:30px;line-height:1.8">
+<h2>Tesla model umero</h2>
+<p>1. Tamari .glb file pasand karo.<br>2. Je car-model.js download thay te <b>assets/car/</b> ma juni file ni jagya e muko.<br>3. index.html refresh karo.</p>
+<input type="file" id="f" accept=".glb">
+<p><label>Car ulti ke aadi dekhay to feravo: <select id="r"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></p>
+<p><label>Model banavnar nu naam (credit): <input id="c"></label></p>
+<button id="go">car-model.js BANAVO</button><p id="m"></p>
+<script>
+go.onclick=()=>{
+  const file=f.files[0]; if(!file) return m.textContent='Pehla .glb file pasand karo.';
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const js='window.CAR_MODEL='+JSON.stringify({data:rd.result.split(',')[1],rotate:+r.value,credit:c.value})+';';
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([js])); a.download='car-model.js'; a.click();
+    m.textContent='Taiyar. File ne assets/car/ ma muko.';
+  };
+  rd.readAsDataURL(file);
+};
+</script>

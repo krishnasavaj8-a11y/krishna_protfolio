@@ -1,0 +1,53 @@
+/* LUXURY EDITORIAL LAYER */
+:root{--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+body{font-family:Manrope,"Segoe UI",system-ui,sans-serif}
+#content h2,#sign h2,#loader h2,.card strong{font-family:var(--serif);font-weight:600}
+#content h2{letter-spacing:.02em;font-size:clamp(36px,7vw,84px)}
+.card strong{font-size:21px}
+.btn{border-radius:40px;padding:14px 26px}
+header .brand{white-space:nowrap}
+#cursor{transition:left .08s,top .08s,width .2s,height .2s,margin .2s,background .2s}
+#cursor.big{width:48px;height:48px;margin:-24px;background:#D8BE8A22}
+
+#hero{transform-style:preserve-3d;transform-origin:left center}
+#hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(54px,10vw,150px);line-height:.86;letter-spacing:0}
+#hero h1 span{display:block;animation:heroIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+#hero h1 span+span{padding-left:.55em;animation-delay:.15s}
+#hero h1 em{color:var(--y);font-weight:500;text-shadow:1px 1px 0 #8d7a52,2px 2px 0 #6e5f40,3px 3px 0 #50452f,6px 10px 24px #000a}
+@keyframes heroIn{from{opacity:0;transform:translateY(60px) rotateX(-60deg)}}
+#hero .btn{margin-right:8px}
+body.day #hero h1 em{color:#6e5730;text-shadow:0 1px 14px #fff}
+
+#content .compare{max-width:1000px;margin:auto;aspect-ratio:16/9;border:1px solid #D8BE8A40}
+#content .project .compare{aspect-ratio:4/3}
+
+
+@media(max-width:1180px){
+ #burger{display:block}
+ #mode{margin-right:12px}
+ nav{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:22px;align-items:flex-start;gap:18px;max-height:80vh;overflow:auto}
+ nav.open{display:flex}
+ body.day nav{color:var(--w)}
+}
+@media(max-width:760px){
+ #content .compare{aspect-ratio:4/5}
+ header .brand{font-size:13px;letter-spacing:2px}
+ #hero .btn{margin-top:12px}
+}
+
+/* panel khulu hoy tyare saaf background */
+#panel{background:var(--bg)}
+body:has(#panel:not([hidden])) header{background:var(--bg)}
+body:has(#panel:not([hidden])) #hero{visibility:hidden}
+.compare .after .blank{justify-content:end;padding-right:12%;background:linear-gradient(135deg,#15171B,#2b261b)}
+.compare .before .blank{justify-content:start;padding-left:12%}
+
+/* ===== PLAYGROUND ===== */
+.pg{display:grid;gap:16px;max-width:900px}
+.pg #word{font-size:20px;letter-spacing:.1em;text-transform:uppercase}
+.pg-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pg-row>span{font-size:11px;letter-spacing:2px;color:var(--g);margin-right:2px}.pg-row>span:nth-of-type(2){margin-left:14px}
+.chip{border:1px solid #D8BE8A55;border-radius:30px;padding:8px 16px;font-size:12px}.chip.on{background:var(--y);color:#08090B}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff40}.sw.on{outline:2px solid var(--y);outline-offset:2px}
+#pgStage{min-height:min(60vh,420px);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 .04em;padding:30px 10px;line-height:1.05;border:1px solid #D8BE8A40;overflow:hidden;touch-action:pan-y;user-select:none}
+#pgStage span{display:inline-block;will-change:transform}
+.pg .btn{justify-self:start;margin:0}
