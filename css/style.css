@@ -199,3 +199,11 @@ body.day #warp{background:#bfd9ee}
 .ringhint{font-size:12px;margin:0 0 6px}
 @media(max-width:600px){.ringwrap{--w:92px}}
 @media(prefers-reduced-motion:reduce){.ring{animation-duration:calc(var(--n)*6s)}}
+
+.resumeimg{max-height:none;object-fit:initial;display:block;width:min(560px,100%);margin:20px 0 0;cursor:zoom-in;border:1px solid #D8BE8A40}
+.resumedl{margin:14px 0 8px}
+
+.aboutbox{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:36px;align-items:start;margin-top:22px}
+.aboutimg{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border:1px solid #D8BE8A55;box-shadow:0 0 40px #D8BE8A22}
+.aboutbox h3:first-child{margin-top:0}
+@media(max-width:720px){.aboutbox{grid-template-columns:1fr;gap:18px}.aboutimg{max-width:300px}}

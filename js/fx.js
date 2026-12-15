@@ -112,7 +112,7 @@ const FX = (() => {
   function letters(el) {
     const text=el.textContent; el.setAttribute('aria-label',text);
     el.innerHTML=text.split(' ').map(w=>`<span class="word" aria-hidden="true">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ');
-    gsap.from(el.querySelectorAll('.ch'),{yPercent:110,duration:.6,stagger:.025,ease:'power3.out'});
+    const chs=el.querySelectorAll('.ch'); if (chs.length) gsap.from(chs,{yPercent:110,duration:.6,stagger:.025,ease:'power3.out'});
   }
   function leave() { cancelAnimationFrame(raf); timers.forEach(clearInterval); timers=[]; io&&io.disconnect(); }
   function enter(view) {

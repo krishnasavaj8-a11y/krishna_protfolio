@@ -86,7 +86,7 @@ function render() {
   $('#back').style.visibility = stack.length>1 ? 'visible':'hidden';
   if (view==='playground') Playground.init();
   FX.enter(view);
-  if (view==='resume') gsap.from('.skill i',{scaleX:0,duration:1,stagger:.06});
+  if (document.querySelector('.skill i')) gsap.from('.skill i',{scaleX:0,duration:1,stagger:.06});
 }
 function closePanel() {
   if ($('#panel').hidden) return;
@@ -104,7 +104,7 @@ const slots = (sw,c) => { // upload na hoy tya khali slot
 };
 const SKILLS=['Adobe Photoshop','CorelDRAW','Adobe Illustrator','Graphic Design','Social Media Design','Advertisement Design','Typography','Packaging Design','Print Design','Creative Composition'];
 const skillList = () => SKILLS.map(s=>`<div class="skill">${s}<i></i></div>`).join('');
-const about = `<p class="muted">I am a passionate Graphic Designer and Visual Creator who turns a simple idea into a visual that people notice and remember.<br><br>I specialize in creating advertisements, branding, social media creatives, posters, packaging designs and print media.<br><br>My goal is to create unique, meaningful and visually engaging designs.</p>`;
+const about = `<p class="muted">I am Creative and detail-oriented Graphic Designer skilled in Adobe Photoshop, CorelDRAW, and Adobe Illustrator. Passionate about creating visually appealing designs, exploring new creative ideas, and delivering professional design solutions.</p>`;
 const link = (label,url) => url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : `<span class="btn ghost">${label}: COMING SOON</span>`;
 const contacts = () => [
   link(CONFIG.phone ? '📞 '+CONFIG.phone.replace(/^\+91(\d{5})(\d{5})$/,'+91 $1 $2') : 'CALL', CONFIG.phone && 'tel:'+CONFIG.phone.replace(/[^\d+]/g,'')),
@@ -140,13 +140,12 @@ const VIEWS = {
     <h3>Dimensions</h3><p>${esc(p.dimensions||'—')}</p>
     <div>${nav(-1,'← PREVIOUS')} ${nav(1,'NEXT →')} <button class="btn ghost" data-go="gallery" data-arg="${sw}/${c}">📁 ${esc(t)} FOLDER</button></div><h3>Related designs</h3><div class="grid">${list.map((r,j)=>j===n?'':
       `<button class="card" data-swap="${sw}/${c}/${j}">${esc(r.title)}</button>`).join('')}</div>`; },
-  about: () => `<h2>ABOUT ME</h2><h3>Krishna Savaj · Graphic Designer &amp; Visual Creator</h3>${about}<h3>"Turning ideas into creative visuals."</h3>`,
+  about: () => `<h2>ABOUT ME</h2><div class="aboutbox">${CONFIG.aboutPhoto?`<img class="aboutimg" src="${esc(CONFIG.aboutPhoto)}" alt="Krishna Savaj">`:''}
+    <div><h3>Krishna Savaj · Graphic Designer &amp; Visual Creator</h3>${about}<h3>"Turning ideas into creative visuals."</h3></div></div>`,
   contact: () => `<h2>LET'S CREATE SOMETHING AMAZING.</h2><p class="muted">Have a creative project in mind? Let's work together.</p><div>${contacts()}</div>`,
-  resume: () => `<h2>MY RESUME</h2><h3>01 Personal Profile</h3><p>Krishna Savaj · Graphic Designer</p><h3>02 About Me</h3>${about}
-    <h3>03 Education</h3>${lines(CONFIG.education)}<h3>04 Graphic Design Skills</h3>${skillList()}
-    <h3>05 Software Knowledge</h3><p>Adobe Photoshop · CorelDRAW · Adobe Illustrator</p>
-    <h3>06 Experience / Projects</h3>${lines(CONFIG.experience)}<h3>07 Contact Details</h3><div>${contacts()}</div>
-    <div>${CONFIG.resumePdf?`<a class="btn" href="${esc(CONFIG.resumePdf)}" download>DOWNLOAD RESUME PDF</a>`:'<span class="btn ghost">RESUME PDF: COMING SOON</span>'}</div>`,
+  resume: () => `<h2>MY RESUME</h2>
+    ${CONFIG.resumeImage?`<img class="preview resumeimg" data-full="${esc(CONFIG.resumeImage)}" src="${esc(CONFIG.resumeImage)}" alt="Krishna Savaj resume">`:''}
+    <div class="resumedl">${CONFIG.resumePdf?`<a class="btn" href="${esc(CONFIG.resumePdf)}" download="Krishna-Savaj-Resume.pdf">⬇ DOWNLOAD RESUME (PDF)</a>`:'<span class="btn ghost">RESUME PDF: COMING SOON</span>'}</div>`,
   playground: () => Playground.view()
 };
 
@@ -203,8 +202,11 @@ document.addEventListener('click', e => {
   if (d.go) openView(d.go,d.arg);
   if (d.swap) { stack[stack.length-1]=['project',d.swap]; render(); }
   if (d.full) {
-    const [sw,c]=stack[stack.length-1][1].split('/');
-    imgs=catProjects(sw,c).flatMap(p=>[p.image,p.mockup].filter(Boolean).map(src=>({src,title:p.title})));
+    const arg=stack[stack.length-1][1];
+    if (typeof arg==='string' && arg.includes('/')) {
+      const [sw,c]=arg.split('/');
+      imgs=catProjects(sw,c).flatMap(p=>[p.image,p.mockup].filter(Boolean).map(src=>({src,title:p.title})));
+    } else imgs=[{src:d.full,title:'Resume'}];   // resume jevi ekli chhabi
     showImg(Math.max(0,imgs.findIndex(x=>x.src===d.full)));
   }
   if (b.closest('nav') && b.id!=='sound') $('nav').classList.remove('open');
@@ -213,7 +215,6 @@ $('#burger').onclick=()=>$('nav').classList.toggle('open');
 $('#back').onclick=()=>{ stack.pop(); render(); };
 $('#close').onclick=closePanel;
 $('#signNext').onclick=drive;
-$('#top').onclick=()=>$('#panel').scrollTo({top:0,behavior:'smooth'});
 $('#lx').onclick=()=>$('#light').hidden=true;
 $('#lp').onclick=()=>showImg(at-1);
 $('#ln').onclick=()=>showImg(at+1);

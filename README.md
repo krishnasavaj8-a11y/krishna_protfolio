@@ -32,3 +32,7 @@ Asli model ma wheel rotation nahi thay. Draco/meshopt compressed model nahi chal
 
 ## Music (optional)
 js/config.js ma musicFile: "assets/music/song.mp3" (tamari potani mp3). Gadi chale tyare vage, ubhi rahe tyare band.
+
+## Road ni baju na posts (Tesla journey)
+Pehla stop par road ni bey baju na posts `assets/frames/` na image mathi aave che.
+Badalva mate: tamari image `assets/frames/` ma muko (01-naam.jpg, 02-naam.jpg ... kram mujab), jooni kadhi nakho, ane `python3 tools/make-frames.py` chalavo.

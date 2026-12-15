@@ -48,10 +48,20 @@ const World = (() => {
   const frames = [];
   // Stop 1: floating gallery frames
   board('MY PORTFOLIO', -80);
-  for (let i=0;i<8;i++) {
+  const fimgs = (typeof FRAME_IMAGES !== 'undefined' ? FRAME_IMAGES : []);
+  const N = fimgs.length || 8;
+  for (let i=0;i<N;i++) {
     const g = new THREE.Group(), s = i%2 ? 1 : -1;
     box(g,2.2,2.8,.08,glow,0,0,0); box(g,2.05,2.65,.1,dark,0,0,.02);
-    g.position.set(s*(5+(i%3)*.6), 2.4+(i%3)*.5, -66-i*3); g.rotation.y = -s*.5;
+    if (fimgs[i]) { // tamara post (data: image, etle file:// ma pan chale)
+      const cv=document.createElement('canvas'); cv.width=400; cv.height=500; const x=cv.getContext('2d'); x.fillStyle='#15171B'; x.fillRect(0,0,400,500);
+      const tex=new THREE.CanvasTexture(cv), im=new Image();
+      im.onload=()=>{ const k=Math.max(400/im.width,500/im.height), w=im.width*k, h=im.height*k; x.drawImage(im,(400-w)/2,(500-h)/2,w,h); tex.needsUpdate=true; };
+      im.src=fimgs[i].src;
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(1.95,2.44), new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
+      m.position.z=.08; g.add(m);
+    }
+    g.position.set(s*(5+(i%3)*.6), 2.4+(i%3)*.5, -60-i*2.7); g.rotation.y = -s*.5;
     scene.add(g); frames.push(g);
   }
   // Stop 2: contact building
